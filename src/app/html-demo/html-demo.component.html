@@ -1,0 +1,19 @@
+<h3>Dynamic HTML Rendering</h3>
+
+<textarea rows="4" cols="50"
+  [(ngModel)]="userInput"
+  placeholder="<img src=x onerror=alert('XSS')>">
+</textarea>
+
+<br><br>
+
+<button (click)="renderUnsafe()">Render Unsafe</button>
+<button (click)="renderSafe()">Render Safe</button>
+
+<hr>
+
+<h4> Unsafe Output</h4>
+<div [innerHTML]="unsafeHtml"></div>
+
+<h4>Safe Output</h4>
+<div [innerHTML]="safeHtml"></div>
